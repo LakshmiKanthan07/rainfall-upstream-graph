@@ -1,0 +1,10 @@
+# Historical rolling-origin robustness (blueprint section 12.2). Not an independent
+# dataset and never to be used to tune the 2019-2024 holdout. There is no separate
+# calibration block, so calibration uses the validation years.
+name: rolling_fold1
+splits:
+  train: {years: [1981, 2000]}
+  val:   {years: [2001, 2005]}
+  test:  {years: [2006, 2010]}
+models: [persistence, xgboost, fixed, dynamic, dynamic_regfeat, full]
+lock_test: false

@@ -1,0 +1,18 @@
+# Ten-year development study. All years fall inside the full study's training and
+# tuning periods, so the 2019-2024 holdout stays untouched.
+name: medium_2005_2014
+data:
+  era5_dir: ../data
+  imd_dir: ../data
+  require_all_variables: true
+splits:
+  train: {years: [2005, 2010]}
+  val:   {years: [2011, 2012]}
+  cal:   {years: [2013, 2013]}
+  test:  {years: [2014, 2014]}
+train:
+  seeds: [0, 1, 2, 3, 4]
+models: [persistence, xgboost, gru, convlstm, fixed, dynamic, dynamic_regfeat, full, full_regfeat]
+evaluation:
+  ensemble: true
+lock_test: false

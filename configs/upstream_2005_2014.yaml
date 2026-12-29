@@ -1,0 +1,20 @@
+# Ten-year study plus predictors from 3 degrees east and 1 degree south of each node.
+# Development only: compare on the tuning years with `--split val`; 2014 has already been scored.
+name: upstream_2005_2014
+data:
+  era5_dir: ../data
+  imd_dir: ../data
+  require_all_variables: true
+  upstream: [-1, 3]
+splits:
+  train: {years: [2005, 2010]}
+  val:   {years: [2011, 2012]}
+  cal:   {years: [2013, 2013]}
+  test:  {years: [2014, 2014]}
+train:
+  seeds: [0, 1, 2, 3, 4]
+  device: cpu  # the graphics card is in use by another job; "auto" is much faster
+models: [xgboost, dynamic]
+evaluation:
+  ensemble: true
+lock_test: true

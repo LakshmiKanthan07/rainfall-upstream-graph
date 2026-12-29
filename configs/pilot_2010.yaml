@@ -1,0 +1,18 @@
+# ENGINEERING PILOT on one monsoon season (the data supplied with the project).
+# One year cannot support any scientific claim: thresholds, climatology and regimes
+# are estimated from two months, and "test" is a single September.
+name: pilot_2010
+data:
+  era5_dir: ../data
+  imd_dir: ../data
+  require_all_variables: false     # w500 is not among the supplied ERA5 files
+splits:
+  train: [["2010-06-01", "2010-07-31"]]
+  val:   [["2010-08-01", "2010-08-18"]]
+  cal:   [["2010-08-19", "2010-08-31"]]
+  test:  [["2010-09-01", "2010-09-30"]]
+train:
+  max_epochs: 40
+  seeds: [0, 1, 2]
+models: [persistence, xgboost, gru, convlstm, fixed, dynamic, dynamic_regfeat, full]
+lock_test: false

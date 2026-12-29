@@ -1,0 +1,22 @@
+[
+  {
+    "file": "2c15c9b41101e9ef813c8e90c291fa6e.nc",
+    "bytes": 91817048,
+    "sha256": "efd5387dbf6cd16220c42d29e6e8810ae5dbcf3095c24c70b9235c25b7e2d36a"
+  },
+  {
+    "file": "863d9b019800a9b7912fa60466adff1b.nc",
+    "bytes": 62078133,
+    "sha256": "02acad0e3ddf6529315b36473572358a0dca7e7b89e4cc2cf0bcc9d5836275d5"
+  },
+  {
+    "file": "a860211ba952a4fc1a08b7304116dd32.nc",
+    "bytes": 35218306,
+    "sha256": "f6d67a20e56bcb422c025aed35e8a21b02e1ee735c73a60c071b6d70c4ac1b1d"
+  },
+  {
+    "file": "RF25_ind2010_rfp25.nc",
+    "bytes": 25431832,
+    "sha256": "fe7ea2aba9dab02865684040e9c1abfd1402481feac214c78b5bd94cf881b84b"
+  }
+]

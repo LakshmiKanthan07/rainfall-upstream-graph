@@ -1,0 +1,18 @@
+# Primary study (blueprint section 12.1). Needs IMD 1981-2024 and ERA5 May-Sep for
+# every year, including w500. Freeze the protocol before using --unlock-test.
+name: full_1981_2024
+data:
+  era5_dir: ../data
+  imd_dir: ../data
+  require_all_variables: true
+splits:
+  train: {years: [1981, 2011]}
+  val:   {years: [2012, 2015]}
+  cal:   {years: [2016, 2018]}
+  test:  {years: [2019, 2024]}
+train:
+  max_epochs: 80
+  seeds: [0, 1, 2, 3, 4]
+models: [persistence, xgboost, gru, convlstm, adaptive_graph, fixed, dynamic, dynamic_regfeat, full,
+         no_wind, uniform_gate, latent_moe, no_supervision, rain_only, weighted_loss, capacity_shared]
+lock_test: true

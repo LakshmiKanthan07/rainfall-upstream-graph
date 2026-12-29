@@ -1,0 +1,404 @@
+=== rolling_2015_up start Sun Dec 27 13:44:28 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m', 'u850_up', 'v850_up', 'q850_up', 'w500_up', 'tcwv_up', 'msl_up', 't2m_up']
+trained gru seed 0: val BSS 0.107 at epoch 16 (308.9s)
+trained gru seed 1: val BSS 0.108 at epoch 10 (190.4s)
+trained gru seed 2: val BSS 0.111 at epoch 8 (212.1s)
+trained gru seed 3: val BSS 0.105 at epoch 14 (170.1s)
+trained gru seed 4: val BSS 0.109 at epoch 10 (84.2s)
+trained dynamic seed 0: val BSS 0.112 at epoch 16 (173.1s)
+trained dynamic seed 1: val BSS 0.112 at epoch 10 (123.6s)
+trained dynamic seed 2: val BSS 0.118 at epoch 18 (151.8s)
+trained dynamic seed 3: val BSS 0.105 at epoch 3 (71.9s)
+trained dynamic seed 4: val BSS 0.123 at epoch 19 (174.2s)
+trained full seed 0: val BSS 0.118 at epoch 9 (299.5s)
+trained full seed 1: val BSS 0.118 at epoch 10 (412.1s)
+Traceback (most recent call last):
+  File "<project>\run.py", line 94, in <module>
+    main()
+    ~~~~^^
+  File "<project>\run.py", line 79, in main
+    info = exp.fit(name, seed)
+  File "<project>\src\ra_stgnn\experiment.py", line 61, in fit
+    return train.train_model(self._model(name), name, self.prepared, self.cfg, seed,
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             self.run_dir(name, seed))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\src\ra_stgnn\train.py", line 129, in train_model
+    batch = make_batch(prepared, order[start:start + size], device)
+  File "<project>\src\ra_stgnn\train.py", line 38, in make_batch
+    "x": tensor(prepared.x[window]),
+                ~~~~~~~~~~^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 6.48 MiB for an array with shape (4, 14, 1596, 19) and data type float32
+=== rolling_2015_up failed 1 Sun Dec 27 14:30:14 IST 2026
+=== rolling_2015_up start Sun Dec 27 14:32:15 IST 2026
+trained full seed 2: val BSS 0.116 at epoch 17 (926.5s)
+Traceback (most recent call last):
+  File "<project>\run.py", line 94, in <module>
+    main()
+    ~~~~^^
+  File "<project>\run.py", line 79, in main
+    info = exp.fit(name, seed)
+  File "<project>\src\ra_stgnn\experiment.py", line 61, in fit
+    return train.train_model(self._model(name), name, self.prepared, self.cfg, seed,
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             self.run_dir(name, seed))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\src\ra_stgnn\train.py", line 129, in train_model
+    batch = make_batch(prepared, order[start:start + size], device)
+  File "<project>\src\ra_stgnn\train.py", line 38, in make_batch
+    "x": tensor(prepared.x[window]),
+                ~~~~~~~~~~^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 6.48 MiB for an array with shape (4, 14, 1596, 19) and data type float32
+=== rolling_2015_up failed 2 Sun Dec 27 14:52:22 IST 2026
+=== rolling_2015_up start Sun Dec 27 14:54:23 IST 2026
+trained full seed 3: val BSS 0.110 at epoch 13 (730.8s)
+trained full seed 4: val BSS 0.121 at epoch 10 (298.2s)
+Traceback (most recent call last):
+  File "<project>\run.py", line 94, in <module>
+    main()
+    ~~~~^^
+  File "<project>\run.py", line 79, in main
+    info = exp.fit(name, seed)
+  File "<project>\src\ra_stgnn\experiment.py", line 56, in fit
+    return baselines.train_xgboost(self.prepared, self.cfg, seed, self.run_dir(name, seed))
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\src\ra_stgnn\baselines.py", line 59, in train_xgboost
+    x_train, e_train, r_train = matrices("train", limit)
+                                ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<project>\src\ra_stgnn\baselines.py", line 55, in matrices
+    features = tabular_features(prepared, issue, rows, nodes)
+  File "<project>\src\ra_stgnn\baselines.py", line 31, in tabular_features
+    time_varying = prepared.x[window, nodes[:, None], :-2]
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.38 GiB for an array with shape (1557696, 14, 17) and data type float32
+=== rolling_2015_up failed 3 Sun Dec 27 15:11:52 IST 2026
+=== rolling_2015_up start Sun Dec 27 15:14:55 IST 2026
+trained xgboost seed 0 (166.3s)
+trained xgboost seed 1 (167.3s)
+trained xgboost seed 2 (185.9s)
+trained xgboost seed 3 (179.6s)
+trained xgboost seed 4 (173.8s)
+no_event               seed 0: PR-AUC 0.025  BSS -0.029  CSI 0.000  MAE 6.66 mm
+climatology            seed 0: PR-AUC 0.036  BSS 0.000  CSI 0.037  MAE 9.38 mm
+persistence            seed 0: PR-AUC 0.052  BSS 0.021  CSI 0.097  MAE 8.05 mm
+gru                    seed 0: PR-AUC 0.205  BSS 0.097  CSI 0.148  MAE 5.80 mm
+gru                    seed 1: PR-AUC 0.213  BSS 0.103  CSI 0.168  MAE 5.84 mm
+gru                    seed 2: PR-AUC 0.224  BSS 0.110  CSI 0.161  MAE 5.80 mm
+gru                    seed 3: PR-AUC 0.212  BSS 0.098  CSI 0.149  MAE 5.79 mm
+gru                    seed 4: PR-AUC 0.227  BSS 0.107  CSI 0.168  MAE 5.83 mm
+dynamic                seed 0: PR-AUC 0.226  BSS 0.109  CSI 0.152  MAE 5.74 mm
+dynamic                seed 1: PR-AUC 0.222  BSS 0.113  CSI 0.166  MAE 5.77 mm
+dynamic                seed 2: PR-AUC 0.238  BSS 0.118  CSI 0.144  MAE 5.70 mm
+dynamic                seed 3: PR-AUC 0.220  BSS 0.106  CSI 0.141  MAE 5.89 mm
+dynamic                seed 4: PR-AUC 0.233  BSS 0.115  CSI 0.164  MAE 5.74 mm
+full                   seed 0: PR-AUC 0.218  BSS 0.103  CSI 0.163  MAE 5.79 mm
+full                   seed 1: PR-AUC 0.209  BSS 0.104  CSI 0.161  MAE 5.80 mm
+full                   seed 2: PR-AUC 0.197  BSS 0.090  CSI 0.150  MAE 5.86 mm
+full                   seed 3: PR-AUC 0.231  BSS 0.116  CSI 0.179  MAE 5.74 mm
+full                   seed 4: PR-AUC 0.238  BSS 0.113  CSI 0.158  MAE 5.76 mm
+xgboost                seed 0: PR-AUC 0.185  BSS 0.080  CSI 0.152  MAE 5.94 mm
+xgboost                seed 1: PR-AUC 0.187  BSS 0.082  CSI 0.144  MAE 5.94 mm
+xgboost                seed 2: PR-AUC 0.184  BSS 0.084  CSI 0.144  MAE 5.94 mm
+xgboost                seed 3: PR-AUC 0.186  BSS 0.079  CSI 0.145  MAE 5.94 mm
+xgboost                seed 4: PR-AUC 0.186  BSS 0.080  CSI 0.141  MAE 5.94 mm
+=== rolling_2015_base start Sun Dec 27 15:30:13 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m']
+trained dynamic seed 0: val BSS 0.104 at epoch 16 (128.3s)
+trained dynamic seed 1: val BSS 0.099 at epoch 13 (110.7s)
+trained dynamic seed 2: val BSS 0.100 at epoch 18 (133.4s)
+trained dynamic seed 3: val BSS 0.097 at epoch 9 (83.5s)
+trained dynamic seed 4: val BSS 0.099 at epoch 19 (130.0s)
+trained xgboost seed 0 (83.7s)
+trained xgboost seed 1 (62.2s)
+trained xgboost seed 2 (64.5s)
+trained xgboost seed 3 (71.7s)
+trained xgboost seed 4 (64.9s)
+no_event               seed 0: PR-AUC 0.025  BSS -0.029  CSI 0.000  MAE 6.66 mm
+climatology            seed 0: PR-AUC 0.036  BSS 0.000  CSI 0.037  MAE 9.38 mm
+dynamic                seed 0: PR-AUC 0.211  BSS 0.103  CSI 0.163  MAE 5.80 mm
+dynamic                seed 1: PR-AUC 0.218  BSS 0.107  CSI 0.176  MAE 5.82 mm
+dynamic                seed 2: PR-AUC 0.208  BSS 0.101  CSI 0.151  MAE 5.80 mm
+dynamic                seed 3: PR-AUC 0.219  BSS 0.105  CSI 0.162  MAE 5.87 mm
+dynamic                seed 4: PR-AUC 0.212  BSS 0.105  CSI 0.166  MAE 5.80 mm
+xgboost                seed 0: PR-AUC 0.156  BSS 0.063  CSI 0.128  MAE 6.00 mm
+xgboost                seed 1: PR-AUC 0.154  BSS 0.057  CSI 0.125  MAE 6.01 mm
+xgboost                seed 2: PR-AUC 0.155  BSS 0.061  CSI 0.136  MAE 5.99 mm
+xgboost                seed 3: PR-AUC 0.156  BSS 0.058  CSI 0.135  MAE 5.99 mm
+xgboost                seed 4: PR-AUC 0.152  BSS 0.062  CSI 0.132  MAE 5.99 mm
+=== rolling_2014_up start Sun Dec 27 15:46:50 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m', 'u850_up', 'v850_up', 'q850_up', 'w500_up', 'tcwv_up', 'msl_up', 't2m_up']
+trained gru seed 0: val BSS 0.067 at epoch 14 (66.3s)
+trained gru seed 1: val BSS 0.068 at epoch 20 (80.9s)
+trained gru seed 2: val BSS 0.067 at epoch 12 (58.2s)
+trained gru seed 3: val BSS 0.069 at epoch 10 (59.5s)
+trained gru seed 4: val BSS 0.074 at epoch 24 (106.3s)
+trained dynamic seed 0: val BSS 0.070 at epoch 17 (123.1s)
+trained dynamic seed 1: val BSS 0.073 at epoch 20 (134.9s)
+trained dynamic seed 2: val BSS 0.070 at epoch 12 (99.9s)
+trained dynamic seed 3: val BSS 0.073 at epoch 21 (143.9s)
+trained dynamic seed 4: val BSS 0.070 at epoch 24 (165.9s)
+trained full seed 0: val BSS 0.069 at epoch 17 (227.9s)
+trained full seed 1: val BSS 0.073 at epoch 22 (270.4s)
+trained full seed 2: val BSS 0.066 at epoch 13 (194.7s)
+trained full seed 3: val BSS 0.073 at epoch 21 (261.4s)
+trained full seed 4: val BSS 0.067 at epoch 12 (185.1s)
+trained xgboost seed 0 (315.1s)
+trained xgboost seed 1 (279.6s)
+trained xgboost seed 2 (249.3s)
+trained xgboost seed 3 (276.2s)
+trained xgboost seed 4 (248.0s)
+no_event               seed 0: PR-AUC 0.024  BSS -0.033  CSI 0.000  MAE 6.82 mm
+climatology            seed 0: PR-AUC 0.044  BSS 0.000  CSI 0.043  MAE 8.96 mm
+persistence            seed 0: PR-AUC 0.053  BSS 0.015  CSI 0.102  MAE 7.95 mm
+gru                    seed 0: PR-AUC 0.275  BSS 0.136  CSI 0.176  MAE 5.57 mm
+gru                    seed 1: PR-AUC 0.280  BSS 0.137  CSI 0.199  MAE 5.58 mm
+gru                    seed 2: PR-AUC 0.275  BSS 0.139  CSI 0.188  MAE 5.60 mm
+gru                    seed 3: PR-AUC 0.263  BSS 0.132  CSI 0.185  MAE 5.65 mm
+gru                    seed 4: PR-AUC 0.252  BSS 0.129  CSI 0.183  MAE 5.57 mm
+dynamic                seed 0: PR-AUC 0.310  BSS 0.158  CSI 0.213  MAE 5.47 mm
+dynamic                seed 1: PR-AUC 0.299  BSS 0.148  CSI 0.197  MAE 5.53 mm
+dynamic                seed 2: PR-AUC 0.300  BSS 0.154  CSI 0.198  MAE 5.53 mm
+dynamic                seed 3: PR-AUC 0.276  BSS 0.135  CSI 0.195  MAE 5.50 mm
+dynamic                seed 4: PR-AUC 0.287  BSS 0.137  CSI 0.195  MAE 5.54 mm
+full                   seed 0: PR-AUC 0.267  BSS 0.139  CSI 0.216  MAE 5.53 mm
+full                   seed 1: PR-AUC 0.269  BSS 0.142  CSI 0.206  MAE 5.51 mm
+full                   seed 2: PR-AUC 0.287  BSS 0.144  CSI 0.199  MAE 5.52 mm
+full                   seed 3: PR-AUC 0.262  BSS 0.129  CSI 0.188  MAE 5.55 mm
+full                   seed 4: PR-AUC 0.263  BSS 0.135  CSI 0.185  MAE 5.61 mm
+xgboost                seed 0: PR-AUC 0.251  BSS 0.133  CSI 0.194  MAE 5.74 mm
+xgboost                seed 1: PR-AUC 0.243  BSS 0.128  CSI 0.192  MAE 5.73 mm
+xgboost                seed 2: PR-AUC 0.259  BSS 0.137  CSI 0.190  MAE 5.71 mm
+xgboost                seed 3: PR-AUC 0.256  BSS 0.134  CSI 0.184  MAE 5.73 mm
+xgboost                seed 4: PR-AUC 0.242  BSS 0.129  CSI 0.190  MAE 5.73 mm
+=== rolling_2014_base start Sun Dec 27 16:47:46 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m']
+trained dynamic seed 0: val BSS 0.062 at epoch 14 (111.5s)
+trained dynamic seed 1: val BSS 0.062 at epoch 12 (96.9s)
+trained dynamic seed 2: val BSS 0.063 at epoch 12 (101.4s)
+trained dynamic seed 3: val BSS 0.063 at epoch 10 (84.5s)
+trained dynamic seed 4: val BSS 0.063 at epoch 9 (88.0s)
+trained xgboost seed 0 (122.5s)
+trained xgboost seed 1 (115.8s)
+trained xgboost seed 2 (165.0s)
+trained xgboost seed 3 (122.3s)
+trained xgboost seed 4 (155.1s)
+no_event               seed 0: PR-AUC 0.024  BSS -0.033  CSI 0.000  MAE 6.82 mm
+climatology            seed 0: PR-AUC 0.044  BSS 0.000  CSI 0.043  MAE 8.96 mm
+dynamic                seed 0: PR-AUC 0.223  BSS 0.107  CSI 0.168  MAE 5.68 mm
+dynamic                seed 1: PR-AUC 0.245  BSS 0.124  CSI 0.183  MAE 5.69 mm
+dynamic                seed 2: PR-AUC 0.247  BSS 0.122  CSI 0.183  MAE 5.66 mm
+dynamic                seed 3: PR-AUC 0.240  BSS 0.118  CSI 0.180  MAE 5.72 mm
+dynamic                seed 4: PR-AUC 0.241  BSS 0.118  CSI 0.185  MAE 5.68 mm
+xgboost                seed 0: PR-AUC 0.188  BSS 0.090  CSI 0.166  MAE 5.85 mm
+xgboost                seed 1: PR-AUC 0.200  BSS 0.098  CSI 0.168  MAE 5.85 mm
+xgboost                seed 2: PR-AUC 0.188  BSS 0.091  CSI 0.161  MAE 5.86 mm
+xgboost                seed 3: PR-AUC 0.191  BSS 0.093  CSI 0.170  MAE 5.84 mm
+xgboost                seed 4: PR-AUC 0.186  BSS 0.090  CSI 0.168  MAE 5.86 mm
+=== rolling_2013_up start Sun Dec 27 17:08:42 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m', 'u850_up', 'v850_up', 'q850_up', 'w500_up', 'tcwv_up', 'msl_up', 't2m_up']
+trained gru seed 0: val BSS 0.105 at epoch 4 (42.3s)
+trained gru seed 1: val BSS 0.104 at epoch 4 (37.3s)
+trained gru seed 2: val BSS 0.102 at epoch 15 (67.7s)
+trained gru seed 3: val BSS 0.104 at epoch 5 (40.7s)
+trained gru seed 4: val BSS 0.107 at epoch 6 (43.9s)
+trained dynamic seed 0: val BSS 0.109 at epoch 20 (117.9s)
+trained dynamic seed 1: val BSS 0.107 at epoch 15 (98.2s)
+trained dynamic seed 2: val BSS 0.106 at epoch 7 (66.8s)
+trained dynamic seed 3: val BSS 0.106 at epoch 12 (86.5s)
+trained dynamic seed 4: val BSS 0.108 at epoch 6 (62.8s)
+trained full seed 0: val BSS 0.107 at epoch 2 (81.3s)
+trained full seed 1: val BSS 0.105 at epoch 4 (94.3s)
+trained full seed 2: val BSS 0.103 at epoch 9 (128.5s)
+trained full seed 3: val BSS 0.108 at epoch 5 (100.9s)
+trained full seed 4: val BSS 0.108 at epoch 7 (115.3s)
+trained xgboost seed 0 (228.4s)
+trained xgboost seed 1 (189.6s)
+trained xgboost seed 2 (243.9s)
+trained xgboost seed 3 (235.5s)
+trained xgboost seed 4 (149.3s)
+no_event               seed 0: PR-AUC 0.034  BSS -0.034  CSI 0.000  MAE 9.43 mm
+climatology            seed 0: PR-AUC 0.042  BSS 0.000  CSI 0.041  MAE 10.01 mm
+persistence            seed 0: PR-AUC 0.060  BSS 0.021  CSI 0.098  MAE 10.55 mm
+gru                    seed 0: PR-AUC 0.202  BSS 0.100  CSI 0.146  MAE 7.61 mm
+gru                    seed 1: PR-AUC 0.205  BSS 0.099  CSI 0.152  MAE 7.61 mm
+gru                    seed 2: PR-AUC 0.204  BSS 0.100  CSI 0.159  MAE 7.52 mm
+gru                    seed 3: PR-AUC 0.202  BSS 0.099  CSI 0.148  MAE 7.57 mm
+gru                    seed 4: PR-AUC 0.207  BSS 0.103  CSI 0.159  MAE 7.58 mm
+dynamic                seed 0: PR-AUC 0.223  BSS 0.108  CSI 0.167  MAE 7.48 mm
+dynamic                seed 1: PR-AUC 0.232  BSS 0.115  CSI 0.176  MAE 7.43 mm
+dynamic                seed 2: PR-AUC 0.221  BSS 0.109  CSI 0.158  MAE 7.51 mm
+dynamic                seed 3: PR-AUC 0.204  BSS 0.104  CSI 0.150  MAE 7.44 mm
+dynamic                seed 4: PR-AUC 0.220  BSS 0.110  CSI 0.162  MAE 7.54 mm
+full                   seed 0: PR-AUC 0.200  BSS 0.096  CSI 0.151  MAE 7.74 mm
+full                   seed 1: PR-AUC 0.207  BSS 0.101  CSI 0.146  MAE 7.55 mm
+full                   seed 2: PR-AUC 0.226  BSS 0.111  CSI 0.156  MAE 7.45 mm
+full                   seed 3: PR-AUC 0.213  BSS 0.106  CSI 0.149  MAE 7.53 mm
+full                   seed 4: PR-AUC 0.227  BSS 0.113  CSI 0.159  MAE 7.44 mm
+xgboost                seed 0: PR-AUC 0.196  BSS 0.094  CSI 0.149  MAE 7.68 mm
+xgboost                seed 1: PR-AUC 0.198  BSS 0.094  CSI 0.154  MAE 7.69 mm
+xgboost                seed 2: PR-AUC 0.198  BSS 0.096  CSI 0.150  MAE 7.70 mm
+xgboost                seed 3: PR-AUC 0.191  BSS 0.093  CSI 0.145  MAE 7.68 mm
+xgboost                seed 4: PR-AUC 0.191  BSS 0.091  CSI 0.146  MAE 7.67 mm
+=== rolling_2013_base start Sun Dec 27 17:48:11 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m']
+trained dynamic seed 0: val BSS 0.089 at epoch 10 (68.3s)
+trained dynamic seed 1: val BSS 0.094 at epoch 12 (72.0s)
+trained dynamic seed 2: val BSS 0.089 at epoch 7 (56.4s)
+trained dynamic seed 3: val BSS 0.088 at epoch 8 (62.5s)
+trained dynamic seed 4: val BSS 0.089 at epoch 7 (56.0s)
+trained xgboost seed 0 (52.8s)
+trained xgboost seed 1 (49.3s)
+trained xgboost seed 2 (50.6s)
+trained xgboost seed 3 (47.1s)
+trained xgboost seed 4 (48.3s)
+no_event               seed 0: PR-AUC 0.034  BSS -0.034  CSI 0.000  MAE 9.43 mm
+climatology            seed 0: PR-AUC 0.042  BSS 0.000  CSI 0.041  MAE 10.01 mm
+dynamic                seed 0: PR-AUC 0.198  BSS 0.095  CSI 0.137  MAE 7.61 mm
+dynamic                seed 1: PR-AUC 0.197  BSS 0.095  CSI 0.145  MAE 7.56 mm
+dynamic                seed 2: PR-AUC 0.210  BSS 0.099  CSI 0.143  MAE 7.62 mm
+dynamic                seed 3: PR-AUC 0.200  BSS 0.093  CSI 0.144  MAE 7.62 mm
+dynamic                seed 4: PR-AUC 0.207  BSS 0.098  CSI 0.140  MAE 7.66 mm
+xgboost                seed 0: PR-AUC 0.148  BSS 0.059  CSI 0.133  MAE 7.87 mm
+xgboost                seed 1: PR-AUC 0.152  BSS 0.064  CSI 0.127  MAE 7.86 mm
+xgboost                seed 2: PR-AUC 0.160  BSS 0.071  CSI 0.130  MAE 7.85 mm
+xgboost                seed 3: PR-AUC 0.148  BSS 0.063  CSI 0.125  MAE 7.86 mm
+xgboost                seed 4: PR-AUC 0.152  BSS 0.064  CSI 0.125  MAE 7.86 mm
+=== rolling_2012_up start Sun Dec 27 17:58:32 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m', 'u850_up', 'v850_up', 'q850_up', 'w500_up', 'tcwv_up', 'msl_up', 't2m_up']
+trained gru seed 0: val BSS 0.053 at epoch 15 (53.9s)
+trained gru seed 1: val BSS 0.051 at epoch 13 (45.1s)
+trained gru seed 2: val BSS 0.052 at epoch 13 (45.9s)
+trained gru seed 3: val BSS 0.051 at epoch 34 (89.7s)
+trained gru seed 4: val BSS 0.050 at epoch 15 (49.0s)
+trained dynamic seed 0: val BSS 0.053 at epoch 15 (76.7s)
+trained dynamic seed 1: val BSS 0.052 at epoch 13 (70.7s)
+trained dynamic seed 2: val BSS 0.055 at epoch 13 (70.3s)
+trained dynamic seed 3: val BSS 0.047 at epoch 16 (76.5s)
+trained dynamic seed 4: val BSS 0.052 at epoch 17 (80.1s)
+trained full seed 0: val BSS 0.051 at epoch 15 (133.6s)
+trained full seed 1: val BSS 0.051 at epoch 14 (125.6s)
+trained full seed 2: val BSS 0.050 at epoch 20 (157.6s)
+trained full seed 3: val BSS 0.056 at epoch 16 (136.6s)
+trained full seed 4: val BSS 0.053 at epoch 15 (131.1s)
+trained xgboost seed 0 (103.5s)
+trained xgboost seed 1 (83.9s)
+trained xgboost seed 2 (78.1s)
+trained xgboost seed 3 (98.9s)
+trained xgboost seed 4 (90.3s)
+no_event               seed 0: PR-AUC 0.024  BSS -0.024  CSI 0.000  MAE 8.03 mm
+climatology            seed 0: PR-AUC 0.032  BSS 0.000  CSI 0.028  MAE 9.12 mm
+persistence            seed 0: PR-AUC 0.040  BSS 0.012  CSI 0.073  MAE 9.22 mm
+gru                    seed 0: PR-AUC 0.134  BSS 0.063  CSI 0.106  MAE 6.62 mm
+gru                    seed 1: PR-AUC 0.126  BSS 0.051  CSI 0.107  MAE 6.61 mm
+gru                    seed 2: PR-AUC 0.122  BSS 0.044  CSI 0.108  MAE 6.63 mm
+gru                    seed 3: PR-AUC 0.130  BSS 0.059  CSI 0.104  MAE 6.70 mm
+gru                    seed 4: PR-AUC 0.119  BSS 0.041  CSI 0.104  MAE 6.62 mm
+dynamic                seed 0: PR-AUC 0.128  BSS 0.058  CSI 0.094  MAE 6.59 mm
+dynamic                seed 1: PR-AUC 0.126  BSS 0.052  CSI 0.108  MAE 6.59 mm
+dynamic                seed 2: PR-AUC 0.125  BSS 0.047  CSI 0.108  MAE 6.62 mm
+dynamic                seed 3: PR-AUC 0.143  BSS 0.067  CSI 0.112  MAE 6.60 mm
+dynamic                seed 4: PR-AUC 0.129  BSS 0.058  CSI 0.104  MAE 6.60 mm
+full                   seed 0: PR-AUC 0.127  BSS 0.049  CSI 0.112  MAE 6.61 mm
+full                   seed 1: PR-AUC 0.134  BSS 0.062  CSI 0.110  MAE 6.59 mm
+full                   seed 2: PR-AUC 0.123  BSS 0.051  CSI 0.110  MAE 6.60 mm
+full                   seed 3: PR-AUC 0.143  BSS 0.065  CSI 0.111  MAE 6.59 mm
+full                   seed 4: PR-AUC 0.122  BSS 0.045  CSI 0.104  MAE 6.59 mm
+xgboost                seed 0: PR-AUC 0.116  BSS 0.041  CSI 0.105  MAE 6.72 mm
+xgboost                seed 1: PR-AUC 0.119  BSS 0.041  CSI 0.101  MAE 6.73 mm
+xgboost                seed 2: PR-AUC 0.113  BSS 0.039  CSI 0.096  MAE 6.72 mm
+xgboost                seed 3: PR-AUC 0.116  BSS 0.038  CSI 0.099  MAE 6.72 mm
+xgboost                seed 4: PR-AUC 0.122  BSS 0.048  CSI 0.102  MAE 6.72 mm
+=== rolling_2012_base start Sun Dec 27 18:30:01 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m']
+trained dynamic seed 0: val BSS 0.041 at epoch 8 (52.6s)
+trained dynamic seed 1: val BSS 0.043 at epoch 13 (63.7s)
+trained dynamic seed 2: val BSS 0.043 at epoch 10 (55.2s)
+trained dynamic seed 3: val BSS 0.044 at epoch 16 (71.5s)
+trained dynamic seed 4: val BSS 0.044 at epoch 10 (55.6s)
+trained xgboost seed 0 (36.2s)
+trained xgboost seed 1 (40.2s)
+trained xgboost seed 2 (41.9s)
+trained xgboost seed 3 (37.4s)
+trained xgboost seed 4 (45.4s)
+no_event               seed 0: PR-AUC 0.024  BSS -0.024  CSI 0.000  MAE 8.03 mm
+climatology            seed 0: PR-AUC 0.032  BSS 0.000  CSI 0.028  MAE 9.12 mm
+dynamic                seed 0: PR-AUC 0.126  BSS 0.052  CSI 0.096  MAE 6.72 mm
+dynamic                seed 1: PR-AUC 0.129  BSS 0.058  CSI 0.101  MAE 6.66 mm
+dynamic                seed 2: PR-AUC 0.132  BSS 0.056  CSI 0.104  MAE 6.74 mm
+dynamic                seed 3: PR-AUC 0.125  BSS 0.054  CSI 0.099  MAE 6.65 mm
+dynamic                seed 4: PR-AUC 0.126  BSS 0.049  CSI 0.098  MAE 6.69 mm
+xgboost                seed 0: PR-AUC 0.112  BSS 0.046  CSI 0.089  MAE 6.78 mm
+xgboost                seed 1: PR-AUC 0.114  BSS 0.047  CSI 0.095  MAE 6.77 mm
+xgboost                seed 2: PR-AUC 0.111  BSS 0.046  CSI 0.094  MAE 6.78 mm
+xgboost                seed 3: PR-AUC 0.117  BSS 0.047  CSI 0.094  MAE 6.78 mm
+xgboost                seed 4: PR-AUC 0.107  BSS 0.043  CSI 0.088  MAE 6.76 mm
+=== rolling_2011_up start Sun Dec 27 18:39:17 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m', 'u850_up', 'v850_up', 'q850_up', 'w500_up', 'tcwv_up', 'msl_up', 't2m_up']
+trained gru seed 0: val BSS 0.099 at epoch 8 (31.3s)
+trained gru seed 1: val BSS 0.101 at epoch 12 (34.8s)
+trained gru seed 2: val BSS 0.105 at epoch 10 (31.6s)
+trained gru seed 3: val BSS 0.101 at epoch 7 (27.5s)
+trained gru seed 4: val BSS 0.099 at epoch 12 (35.4s)
+trained dynamic seed 0: val BSS 0.101 at epoch 8 (43.6s)
+trained dynamic seed 1: val BSS 0.101 at epoch 6 (38.4s)
+trained dynamic seed 2: val BSS 0.103 at epoch 10 (48.1s)
+trained dynamic seed 3: val BSS 0.099 at epoch 9 (45.6s)
+trained dynamic seed 4: val BSS 0.108 at epoch 11 (50.5s)
+trained full seed 0: val BSS 0.097 at epoch 8 (76.8s)
+trained full seed 1: val BSS 0.095 at epoch 12 (94.2s)
+trained full seed 2: val BSS 0.101 at epoch 10 (85.3s)
+trained full seed 3: val BSS 0.095 at epoch 7 (72.8s)
+trained full seed 4: val BSS 0.098 at epoch 3 (55.6s)
+trained xgboost seed 0 (58.9s)
+trained xgboost seed 1 (58.8s)
+trained xgboost seed 2 (61.4s)
+trained xgboost seed 3 (63.6s)
+trained xgboost seed 4 (57.8s)
+no_event               seed 0: PR-AUC 0.024  BSS -0.016  CSI 0.000  MAE 8.51 mm
+climatology            seed 0: PR-AUC 0.026  BSS 0.000  CSI 0.024  MAE 9.52 mm
+persistence            seed 0: PR-AUC 0.054  BSS 0.027  CSI 0.102  MAE 9.20 mm
+gru                    seed 0: PR-AUC 0.188  BSS 0.100  CSI 0.137  MAE 6.95 mm
+gru                    seed 1: PR-AUC 0.178  BSS 0.097  CSI 0.135  MAE 6.87 mm
+gru                    seed 2: PR-AUC 0.184  BSS 0.102  CSI 0.123  MAE 6.87 mm
+gru                    seed 3: PR-AUC 0.190  BSS 0.094  CSI 0.146  MAE 6.93 mm
+gru                    seed 4: PR-AUC 0.185  BSS 0.101  CSI 0.138  MAE 6.97 mm
+dynamic                seed 0: PR-AUC 0.214  BSS 0.108  CSI 0.138  MAE 6.89 mm
+dynamic                seed 1: PR-AUC 0.197  BSS 0.097  CSI 0.138  MAE 6.89 mm
+dynamic                seed 2: PR-AUC 0.192  BSS 0.104  CSI 0.138  MAE 6.86 mm
+dynamic                seed 3: PR-AUC 0.200  BSS 0.102  CSI 0.138  MAE 6.90 mm
+dynamic                seed 4: PR-AUC 0.195  BSS 0.102  CSI 0.131  MAE 6.85 mm
+full                   seed 0: PR-AUC 0.190  BSS 0.100  CSI 0.145  MAE 6.92 mm
+full                   seed 1: PR-AUC 0.171  BSS 0.091  CSI 0.139  MAE 6.87 mm
+full                   seed 2: PR-AUC 0.176  BSS 0.093  CSI 0.133  MAE 6.88 mm
+full                   seed 3: PR-AUC 0.196  BSS 0.097  CSI 0.146  MAE 6.91 mm
+full                   seed 4: PR-AUC 0.193  BSS 0.092  CSI 0.133  MAE 6.99 mm
+xgboost                seed 0: PR-AUC 0.157  BSS 0.082  CSI 0.128  MAE 7.02 mm
+xgboost                seed 1: PR-AUC 0.141  BSS 0.074  CSI 0.125  MAE 7.02 mm
+xgboost                seed 2: PR-AUC 0.152  BSS 0.079  CSI 0.137  MAE 7.02 mm
+xgboost                seed 3: PR-AUC 0.138  BSS 0.072  CSI 0.124  MAE 7.01 mm
+xgboost                seed 4: PR-AUC 0.160  BSS 0.083  CSI 0.126  MAE 7.02 mm
+=== rolling_2011_base start Sun Dec 27 18:58:39 IST 2026
+Processed 1596 nodes, 2005-05-02..2015-09-30, predictors ['u850', 'v850', 'q850', 'w500', 'tcwv', 'msl', 't2m']
+trained dynamic seed 0: val BSS 0.099 at epoch 6 (39.1s)
+trained dynamic seed 1: val BSS 0.096 at epoch 12 (49.7s)
+trained dynamic seed 2: val BSS 0.099 at epoch 10 (45.1s)
+trained dynamic seed 3: val BSS 0.097 at epoch 5 (34.0s)
+trained dynamic seed 4: val BSS 0.098 at epoch 11 (47.4s)
+trained xgboost seed 0 (22.6s)
+trained xgboost seed 1 (25.2s)
+trained xgboost seed 2 (23.1s)
+trained xgboost seed 3 (25.6s)
+trained xgboost seed 4 (25.0s)
+no_event               seed 0: PR-AUC 0.024  BSS -0.016  CSI 0.000  MAE 8.51 mm
+climatology            seed 0: PR-AUC 0.026  BSS 0.000  CSI 0.024  MAE 9.52 mm
+dynamic                seed 0: PR-AUC 0.157  BSS 0.080  CSI 0.116  MAE 6.98 mm
+dynamic                seed 1: PR-AUC 0.157  BSS 0.082  CSI 0.133  MAE 6.92 mm
+dynamic                seed 2: PR-AUC 0.171  BSS 0.088  CSI 0.134  MAE 6.91 mm
+dynamic                seed 3: PR-AUC 0.159  BSS 0.081  CSI 0.134  MAE 6.98 mm
+dynamic                seed 4: PR-AUC 0.158  BSS 0.082  CSI 0.134  MAE 6.92 mm
+xgboost                seed 0: PR-AUC 0.128  BSS 0.065  CSI 0.117  MAE 7.10 mm
+xgboost                seed 1: PR-AUC 0.129  BSS 0.065  CSI 0.126  MAE 7.07 mm
+xgboost                seed 2: PR-AUC 0.126  BSS 0.064  CSI 0.113  MAE 7.10 mm
+xgboost                seed 3: PR-AUC 0.138  BSS 0.070  CSI 0.126  MAE 7.12 mm
+xgboost                seed 4: PR-AUC 0.122  BSS 0.060  CSI 0.118  MAE 7.08 mm
+ALL DONE

@@ -1,0 +1,19 @@
+# Preliminary study on the six seasons complete on 15 Dec 2026 (2005-2010), run while the
+# rest of the 2005-2014 ERA5 download finishes. Chronological: train 2005-2008, tune and
+# calibrate on 2009 (a drought year), test 2010. Provisional; medium_2005_2014.yaml replaces it.
+name: prelim_2005_2010
+data:
+  era5_dir: ../data
+  imd_dir: ../data
+  require_all_variables: true
+splits:
+  train: {years: [2005, 2008]}
+  val:   [["2009-06-01", "2009-07-31"]]   # early stopping and model choice
+  cal:   [["2009-08-01", "2009-09-30"]]   # probability calibration
+  test:  {years: [2010, 2010]}
+train:
+  seeds: [0, 1, 2, 3, 4]
+models: [persistence, xgboost, gru, convlstm, fixed, dynamic, dynamic_regfeat, full]
+evaluation:
+  ensemble: true
+lock_test: false

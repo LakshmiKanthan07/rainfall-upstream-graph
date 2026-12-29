@@ -1,0 +1,19 @@
+# Early multi-year study, run while the rest of the 2005-2014 ERA5 download finishes.
+# Uses only the years complete on 14 Dec 2026. Two training seasons are still few,
+# so treat the result as provisional; the ten-year study (medium_2005_2014.yaml) replaces it.
+name: early_2005_2010
+data:
+  era5_dir: ../data
+  imd_dir: ../data
+  require_all_variables: true
+splits:
+  train: {years: [2005, 2006]}
+  val:   [["2007-06-01", "2007-07-31"]]   # early stopping and model choice
+  cal:   [["2007-08-01", "2007-09-30"]]   # probability calibration
+  test:  {years: [2010, 2010]}
+train:
+  seeds: [0, 1, 2, 3, 4]
+models: [persistence, xgboost, gru, convlstm, fixed, dynamic, dynamic_regfeat, full]
+evaluation:
+  ensemble: true
+lock_test: false

@@ -1,0 +1,18 @@
+# Rolling-origin test, see docs/rolling_protocol.md
+name: rolling_2011_base
+data:
+  era5_dir: ../data
+  imd_dir: ../data
+  require_all_variables: true
+splits:
+  train: {years: [2005, 2008]}
+  val:   {years: [2009, 2009]}
+  cal:   {years: [2010, 2010]}
+  test:  {years: [2011, 2011]}
+train:
+  seeds: [0, 1, 2, 3, 4]
+  device: auto
+models: [dynamic, xgboost]
+evaluation:
+  ensemble: false
+lock_test: true

@@ -1,0 +1,11 @@
+numpy>=2.0
+scipy>=1.11
+h5py>=3.10
+pyyaml>=6
+torch>=2.4
+scikit-learn>=1.4
+xgboost>=2.0
+matplotlib>=3.8
+pytest>=8
+# only for scripts/download_era5.py
+cdsapi>=0.7

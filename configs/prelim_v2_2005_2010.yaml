@@ -1,0 +1,24 @@
+# Preliminary study, version 2: same data and splits as prelim_2005_2010.yaml, two changes.
+# 1. Looser spell rule (|z| > 0.5 for 3 days instead of > 1). Chosen on TRAINING years only:
+#    it labels ~10% of training days wet and ~22% dry, versus ~5% each with the old rule.
+# 2. full_regfeat: the regime-gated model also receives the regime context as an input,
+#    as dynamic_regfeat does (the best model in version 1).
+name: prelim_v2_2005_2010
+data:
+  era5_dir: ../data
+  imd_dir: ../data
+  require_all_variables: true
+regimes: {z_threshold: 0.5, persist_days: 3}
+splits:
+  train: {years: [2005, 2008]}
+  val:   [["2009-06-01", "2009-07-31"]]
+  cal:   [["2009-08-01", "2009-09-30"]]
+  test:  {years: [2010, 2010]}
+train:
+  seeds: [0, 1, 2, 3, 4]
+models: [persistence, convlstm, dynamic, dynamic_regfeat, full, full_regfeat]
+primary_model: full_regfeat
+primary_contrast: dynamic_regfeat
+evaluation:
+  ensemble: true
+lock_test: false
